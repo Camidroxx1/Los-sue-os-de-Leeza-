@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los sueños de Leeza ♡</title>
+<style>
+:root {
+  --pink:#e9a9c4;
+  --rose:#c96f98;
+  --pale:#fff1f6;
+  --cream:#fffafc;
+  --text:#65485a;
+  --gold:#e7bd65;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Georgia,serif;
+  color:var(--text);
+  background:linear-gradient(160deg,#fff8fb,#fceaf2,#fffafc);
+}
+header {
+  text-align:center;
+  padding:38px 18px 25px;
+  background:linear-gradient(140deg,#f8dce8,#fff3f7);
+}
+header h1 {font-size:2.2rem;margin:8px 0;color:#a94f79}
+header p {margin:8px 0}
+main {max-width:850px;margin:auto;padding:18px}
+section,.panel {
+  background:#ffffffd9;
+  border:1px solid #f4dce7;
+  border-radius:20px;
+  padding:18px;
+  margin:16px 0;
+  box-shadow:0 5px 18px #b96d8910;
+}
+h2 {color:#ad6484;margin-top:0;font-size:1.35rem}
+input,select,textarea,button {
+  font:inherit;
+  border-radius:12px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #eacbd9;
+  background:#fffafd;
+  color:var(--text);
+  padding:12px;
+  margin:6px 0 12px;
+}
+textarea {resize:vertical;min-height:65px}
+button {
+  border:0;
+  padding:11px 15px;
+  background:#e9b2ca;
+  color:#693e55;
+  cursor:pointer;
+  margin:3px;
+}
+button:hover {filter:brightness(.97)}
+button.secondary {background:#f8e9f0}
+button.danger {background:#f4d5d9}
+button:disabled {opacity:.5;cursor:default}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.progress {
+  height:13px;
+  background:#f5e5ed;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#e9a9c4,#c96f98);
+  transition:width .4s;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  text-align:center;
+}
+.stat {
+  background:#fff2f7;
+  border-radius:14px;
+  padding:12px 5px;
+}
+.stat strong {display:block;font-size:1.5rem;color:#b35f84}
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:10px 0;
+}
+.filters button.active {background:#bd7294;color:white}
+.dream {
+  border:1px solid #f0d7e2;
+  background:#fffafd;
+  border-radius:15px;
+  padding:14px;
+  margin:10px 0;
+}
+.dream.done {background:#f7f0f5;opacity:.85}
+.dream h3 {margin:0 0 7px;color:#9f5578}
+.dream p {margin:6px 0}
+.tag {
+  display:inline-block;
+  padding:4px 8px;
+  background:#f8e4ed;
+  border-radius:20px;
+  font-size:.8rem;
+  margin:3px 2px;
+}
+.actions {margin-top:9px}
+.garden,.sky {
+  min-height:70px;
+  padding:12px;
+  border-radius:15px;
+  background:linear-gradient(120deg,#fff3f7,#f7efff);
+  font-size:1.7rem;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.reward {
+  padding:12px;
+  border:1px solid #f0d7e2;
+  border-radius:13px;
+  margin:8px 0;
+  background:#fffafd;
+}
+.reward.unlocked {background:#fff4d9;border-color:#e8ca82}
+.reward small {display:block;margin-top:4px}
+.empty {text-align:center;padding:20px;color:#a47d91}
+footer {text-align:center;padding:25px;color:#a47d91}
+@media(max-width:550px) {
+  header h1 {font-size:1.8rem}
+  .form-grid {grid-template-columns:1fr}
+  main {padding:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-size:2rem">🦋 🌷 ✨</div>
+  <h1>Los sueños de Leeza</h1>
+  <p>Un lugar donde cada sueño tiene un espacio para florecer ♡</p>
+</header>
+
+<main>
+
+<section>
+  <h2>♡ Nuestro camino</h2>
+  <div class="stats">
+    <div class="stat"><strong id="total">0</strong>Sueños</div>
+    <div class="stat"><strong id="completed">0</strong>Cumplidos</div>
+    <div class="stat"><strong id="pending">0</strong>Pendientes</div>
+  </div>
+  <p id="progressText">Todavía no hemos comenzado nuestro camino.</p>
+  <div class="progress"><div id="progressBar"></div></div>
+</section>
+
+<section>
+  <h2>🌸 Agregar un sueño</h2>
+  <form id="dreamForm">
+    <label>¿Cuál es el sueño?</label>
+    <input id="dreamName" required maxlength="120"
+      placeholder="Escribe aquí el sueño de Leeza">
+
+    <div class="form-grid">
+      <div>
+        <label>Categoría</label>
+        <select id="category">
+          <option>Viajes</option>
+          <option>Experiencias</option>
+          <option>Compras</option>
+          <option>Familia</option>
+          <option>Aprendizaje</option>
+          <option>Profesional</option>
+          <option>Hogar</option>
+          <option>Personal</option>
+          <option>Otros</option>
+        </select>
+      </div>
+      <div>
+        <label>Prioridad</label>
+        <select id="priority">
+          <option>Algún día</option>
+          <option>Pronto</option>
+          <option>Muy importante</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Una dedicatoria o regalo especial (opcional)</label>
+    <textarea id="gift" maxlength="300"
+      placeholder="Un mensaje que aparecerá al cumplir este sueño..."></textarea>
+
+    <button type="submit">♡ Guardar sueño</button>
+  </form>
+</section>
+
+<section>
+  <h2>✨ Todos sus sueños</h2>
+  <input id="search" placeholder="Buscar un sueño...">
+
+  <div class="filters">
+    <button class="active" data-filter="all">Todos</button>
+    <button data-filter="pending">Pendientes</button>
+    <button data-filter="done">Cumplidos</button>
+    <button data-filter="favorite">Favoritos ☆</button>
+  </div>
+
+  <div id="dreamList"></div>
+</section>
+
+<section>
+  <h2>🎁 Camino de recompensas</h2>
+  <p>Cada paso que damos nos acerca a una nueva celebración.</p>
+  <div id="milestones"></div>
+</section>
+
+<section>
+  <h2>🌷 Jardín de sueños</h2>
+  <p>Cada sueño cumplido hace florecer una nueva flor.</p>
+  <div class="garden" id="garden">🌱</div>
+  <p id="gardenText">Aquí florecerán nuestros sueños cumplidos.</p>
+</section>
+
+<section>
+  <h2>🌌 Cielo de sueños</h2>
+  <p>Cada logro se convertirá en una estrella de nuestro cielo.</p>
+  <div class="sky" id="sky">🌙</div>
+  <p id="skyText">Nuestro cielo espera sus primeras estrellas.</p>
+</section>
+
+</main>
+
+<footer>
+  Hecho con amor para Leeza ♡<br>
+  <small>Un sueño a la vez, una historia para siempre.</small>
+</footer>
+
+<script>
+const STORAGE_KEY = "suenosLeeza_v1";
+
+let dreams = [];
+let filter = "all";
+
+try {
+  dreams = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+} catch(e) {
+  dreams = [];
+}
+
+const rewards = [
+  {percent:25,title:"Primera etapa",description:"Una pequeña celebración por comenzar"},
+  {percent:50,title:"Mitad del camino",description:"Una sorpresa especial"},
+  {percent:75,title:"Casi lo logramos",description:"Una experiencia para recordar"},
+  {percent:100,title:"Todos los sueños",description:"Una gran celebración juntos"}
+];
+
+function save() {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(dreams));
+  render();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function completedCount() {
+  return dreams.filter(d => d.done).length;
+}
+
+function render() {
+  const total = dreams.length;
+  const done = completedCount();
+  const pending = total-done;
+  const percent = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById("total").textContent=total;
+  document.getElementById("completed").textContent=done;
+  document.getElementById("pending").textContent=pending;
+  document.getElementById("progressText").textContent=
+    total ? `Hemos cumplido el ${percent}% de nuestros sueños.` :
+    "Todavía no hemos comenzado nuestro camino.";
+  document.getElementById("progressBar").style.width=percent+"%";
+
+  renderDreams();
+  renderMilestones();
+  renderGarden();
+  renderSky();
+}
+
+function renderDreams() {
+  const list=document.getElementById("dreamList");
+  const query=document.getElementById("search").value.toLowerCase();
+
+  let filtered=dreams.filter(d => {
+    const matchesSearch=d.name.toLowerCase().includes(query) ||
+      d.category.toLowerCase().includes(query);
+    const matchesFilter =
+      filter==="all" ||
+      (filter==="pending" && !d.done) ||
+      (filter==="done" && d.done) ||
+      (filter==="favorite" && d.favorite);
+    return matchesSearch && matchesFilter;
+  });
+
+  if(!filtered.length) {
+    list.innerHTML='<div class="empty">Aquí aparecerán los sueños que coincidan con tu búsqueda ♡</div>';
+    return;
+  }
+
+  list.innerHTML=filtered.map(d => `
+    <article class="dream ${d.done ? "done":""}">
+      <h3>${escapeHTML(d.name)} ${d.favorite ? "⭐":""}</h3>
+      <span class="tag">${escapeHTML(d.category)}</span>
+      <span class="tag">${escapeHTML(d.priority)}</span>
+      <span class="tag">${d.done ? "♡ Cumplido":"Pendiente"}</span>
+      ${d.done && d.gift ? `<p>🎁 <strong>Regalo desbloqueado:</strong> ${escapeHTML(d.gift)}</p>`:""}
+      <div class="actions">
+        <button onclick="toggleDone('${d.id}')">
+          ${d.done ? "Marcar pendiente":"♡ Cumplir sueño"}
+        </button>
+        <button class="secondary" onclick="toggleFavorite('${d.id}')">
+          ${d.favorite ? "Quitar favorito":"☆ Favorito"}
+        </button>
+        <button class="secondary" onclick="editDream('${d.id}')">Editar</button>
+        <button class="danger" onclick="deleteDream('${d.id}')">Eliminar</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderMilestones() {
+  const total=dreams.length;
+  const done=completedCount();
+  const percent=total ? done/total*100 : 0;
+
+  document.getElementById("milestones").innerHTML=rewards.map(r => {
+    const unlocked=total>0 && percent>=r.percent;
+    return `
+      <div class="reward ${unlocked ? "unlocked":""}">
+        <strong>${unlocked ? "🔓":"🔒"} ${r.percent}% — ${r.title}</strong>
+        <small>${r.description}</small>
+        <small>${unlocked ? "¡Recompensa desbloqueada! ♡":"Todavía nos espera este logro."}</small>
+      </div>`;
+  }).join("");
+}
+
+function renderGarden() {
+  const done=completedCount();
+  document.getElementById("garden").textContent=
+    done ? "🌷 ".repeat(done) : "🌱";
+  document.getElementById("gardenText").textContent=
+    done ? `${done} ${done===1 ? "flor ha florecido":"flores han florecido"} gracias a sus sueños cumplidos.`:
+    "Aquí florecerán nuestros sueños cumplidos.";
+}
+
+function renderSky() {
+  const done=completedCount();
+  document.getElementById("sky").textContent=
+    done ? "⭐ ".repeat(done)+"🌙" : "🌙";
+  document.getElementById("skyText").textContent=
+    done ? `Nuestro cielo tiene ${done} ${done===1 ? "estrella":"estrellas"} de recuerdos.`:
+    "Nuestro cielo espera sus primeras estrellas.";
+}
+
+document.getElementById("dreamForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  dreams.push({
+    id:Date.now().toString(),
+    name:document.getElementById("dreamName").value.trim(),
+    category:document.getElementById("category").value,
+    priority:document.getElementById("priority").value,
+    gift:document.getElementById("gift").value.trim(),
+    done:false,
+    favorite:false
+  });
+
+  e.target.reset();
+  save();
+});
+
+function toggleDone(id) {
+  const d=dreams.find(x=>x.id===id);
+  if(d) {
+    d.done=!d.done;
+    save();
+  }
+}
+
+function toggleFavorite(id) {
+  const d=dreams.find(x=>x.id===id);
+  if(d) {
+    d.favorite=!d.favorite;
+    save();
+  }
+}
+
+function editDream(id) {
+  const d=dreams.find(x=>x.id===id);
+  if(!d) return;
+
+  const name=prompt("Editar el sueño:",d.name);
+  if(name===null) return;
+  if(!name.trim()) {
+    alert("El sueño no puede quedar vacío.");
+    return;
+  }
+
+  const gift=prompt("Editar la dedicatoria o regalo:",d.gift);
+  if(gift===null) return;
+
+  d.name=name.trim();
+  d.gift=gift.trim();
+  save();
+}
+
+function deleteDream(id) {
+  if(!confirm("¿Seguro que quieres eliminar este sueño?")) return;
+  dreams=dreams.filter(d=>d.id!==id);
+  save();
+}
+
+document.querySelectorAll("[data-filter]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    filter=btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b=>
+      b.classList.toggle("active",b===btn)
+    );
+    renderDreams();
+  });
+});
+
+document.getElementById("search").addEventListener("input",renderDreams);
+
+render();
+</script>
+</body>
+</html>
